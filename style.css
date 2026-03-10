@@ -1,0 +1,165 @@
+body {
+    /* Background tone giấy cũ/sepia */
+    background: linear-gradient(135deg, #e8dcb9 0%, #bca37f 100%);
+    min-height: 100vh;
+    font-family: 'Georgia', serif; /* Font chữ có chân cổ điển */
+    color: #4a3b32;
+}
+
+.vintage-title {
+    color: #3e2723;
+    text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+.vintage-text {
+    color: #4a3b32;
+    font-size: 1.1rem;
+}
+
+.vintage-select {
+    background-color: #fbf6ec;
+    color: #3e2723;
+    border: 1px solid #8d6e63;
+    font-family: inherit;
+}
+
+.vintage-select:focus {
+    border-color: #5d4037;
+    box-shadow: 0 0 0 0.25rem rgba(93, 64, 55, 0.25);
+}
+
+.clock-card {
+    background: #fbf6ec; /* Màu nền thẻ như màu giấy note cũ */
+    border-radius: 12px;
+    padding: 25px 20px;
+    box-shadow: 0 8px 20px rgba(94, 69, 43, 0.2);
+    border: 1px solid #d4c4a8;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.clock-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 25px rgba(94, 69, 43, 0.3);
+}
+
+.country-name {
+    color: #5d4037;
+    font-weight: bold;
+    font-size: 1.1rem;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    margin-bottom: 15px;
+}
+
+.digital-time {
+    font-size: 1.8rem;
+    font-weight: bold;
+    color: #3e2723;
+    margin: 10px 0 5px 0;
+    font-family: 'Courier New', Courier, monospace; /* Font digital kiểu máy đánh chữ */
+}
+
+.date-text {
+    color: #795548;
+    font-size: 0.9rem;
+    font-style: italic;
+    margin-bottom: 15px;
+}
+
+/* Đồng hồ kim Vintage */
+.analog-clock {
+    width: 130px;
+    height: 130px;
+    border: 5px solid #8d6e63;
+    background-color: #fffaf0;
+    border-radius: 50%;
+    margin: 15px auto 0;
+    position: relative;
+    box-shadow: inset 0 0 15px rgba(0,0,0,0.1), 0 4px 6px rgba(0,0,0,0.1);
+}
+
+/* Vòng tròn đứt nét bên trong mặt đồng hồ */
+.analog-clock::after {
+    content: '';
+    position: absolute;
+    top: 6px; bottom: 6px; left: 6px; right: 6px;
+    border-radius: 50%;
+    border: 1px dashed #bca37f;
+}
+
+.hand {
+    position: absolute;
+    bottom: 50%;
+    left: 50%;
+    transform-origin: bottom center;
+    border-radius: 5px;
+    z-index: 10;
+}
+
+.timezone-text {
+    color: #8d6e63;
+    font-size: 0.85rem;
+    font-weight: bold;
+    letter-spacing: 1px;
+    margin-bottom: 10px;
+    background-color: #e8dcb9;
+    display: inline-block;
+    padding: 2px 10px;
+    border-radius: 12px;
+    border: 1px solid #d4c4a8;
+}
+
+/* Tăng kích thước đồng hồ kim để chứa số thoải mái hơn */
+.analog-clock {
+    width: 160px;
+    height: 160px;
+    border: 5px solid #8d6e63;
+    background-color: #fffaf0;
+    border-radius: 50%;
+    margin: 15px auto 0;
+    position: relative;
+    box-shadow: inset 0 0 15px rgba(0,0,0,0.1), 0 4px 6px rgba(0,0,0,0.1);
+}
+
+/* Thu nhỏ vòng tròn đứt nét vào trong để nhường chỗ cho các con số ở viền ngoài */
+.analog-clock::after {
+    content: '';
+    position: absolute;
+    top: 25px; bottom: 25px; left: 25px; right: 25px;
+    border-radius: 50%;
+    border: 1px dashed #bca37f;
+}
+
+/* CSS cho các con số trên mặt đồng hồ */
+.clock-number {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    text-align: center;
+    padding-top: 4px;
+    font-weight: bold;
+    color: #5d4037;
+    font-size: 0.95rem;
+    pointer-events: none; /* Không cản trở các thao tác chuột nếu có */
+}
+
+/* Giữ cho chữ số luôn đứng thẳng thay vì bị xoay nghiêng theo trục */
+.clock-number span {
+    display: inline-block;
+}
+
+/* Điều chỉnh lại chiều dài kim cho phù hợp với size đồng hồ mới */
+.hand {
+    position: absolute;
+    bottom: 50%;
+    left: 50%;
+    transform-origin: bottom center;
+    border-radius: 5px;
+    z-index: 10;
+}
+
+.hour-hand { width: 5px; height: 40px; background: #3e2723; }
+.min-hand { width: 3px; height: 55px; background: #5d4037; }
+.sec-hand { width: 2px; height: 65px; background: #c0392b; }
